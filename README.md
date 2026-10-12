@@ -1,122 +1,77 @@
-# Sistema de Reservas de Hotel 🏨🌊
+# Itzan Kanak Hotel
 
-Bienvenido al repositorio del **Sistema de Reservas de Hotel**. Esta es una aplicación web moderna y responsiva que permite a los usuarios buscar habitaciones disponibles, calcular costos y realizar reservas mediante una pasarela simulada. Además, cuenta con un panel administrativo completo para gestionar el estado de las habitaciones y supervisar todas las transacciones realizadas.
+Sistema académico de reservas de hotel con interfaz web, API Express y persistencia en SQL Server o PostgreSQL.
 
-El proyecto está diseñado bajo una arquitectura limpia de cliente-servidor:
-*   **Frontend:** HTML, CSS y Javascript puro (Vanilla JS).
-*   **Backend:** Node.js y Express API.
-*   **Base de datos:** Compatible con SQL Server (desarrollo/producción Azure) y preparado para migración a PostgreSQL (despliegue local en Raspberry Pi).
+## Funciones actuales
 
----
+- Consulta de habitaciones y cálculo de reservas.
+- Registro, acceso e historial de reservas.
+- Flujo de pago simulado.
+- Panel administrativo para habitaciones y reservas.
+- Cancelación con devolución de disponibilidad.
 
-## 🚀 Características Principales
+## Requisitos
 
-### 👤 Área de Clientes
-*   **Diseño Inspirador:** Interfaz visual con temática costera y moderna, completamente adaptada a dispositivos móviles (Layout Responsivo).
-*   **Reserva de Habitaciones:** Selector interactivo de fechas (Check-in/Check-out), número de huéspedes y cálculo automático de tarifas y descuentos.
-*   **Pago Simulado:** Flujo de checkout interactivo para registrar tarjetas de crédito enmascaradas de forma segura.
-*   **Historial de Reservas:** Los usuarios pueden registrarse, iniciar sesión y ver su historial personal de reservas en tiempo real.
+Node.js 22 LTS y npm, además de una instancia de SQL Server o PostgreSQL. El código selecciona PostgreSQL cuando existe `DATABASE_URL`; en caso contrario usa SQL Server.
 
-### 🛡️ Panel de Administración (`admin.html`)
-*   **Control del Inventario:** Gestión directa del stock de habitaciones (capacidad, disponibilidad y precios).
-*   **Gestión de Transacciones:** Visualización completa de todas las reservas registradas en el sistema.
-*   **Estado de Reservas:** Permite actualizar fechas de reservas existentes o cancelarlas directamente, devolviendo la disponibilidad al stock de habitaciones.
+## Instalación
 
----
-
-## 🛠️ Tecnologías Utilizadas
-
-*   **Frontend:** HTML5, CSS3 (Variables CSS, Flexbox, CSS Grid), Vanilla Javascript (ES6+).
-*   **Backend:** Node.js, Express, CORS.
-*   **Conectividad de Base de Datos:** `mssql` (driver oficial de Microsoft SQL Server), `dotenv` para la configuración segura del entorno.
-
----
-
-## 📁 Estructura del Proyecto
-
-```text
-├── assets/                 # Imágenes y recursos multimedia del hotel
-├── css/                    # Estilos CSS de la aplicación (diseño visual y responsivo)
-├── js/                     # Lógica de cliente y conector de API
-│   ├── store.js            # Módulo de conexión e interacción con la API
-│   ├── main.js             # Interactividad de la página de reservas
-│   └── admin.js            # Lógica del panel de administración
-├── backend/                # Servidor API de Node.js
-│   ├── server.js           # Archivo de inicio del servidor y endpoints Express
-│   ├── package.json        # Dependencias del backend (Express, mssql, dotenv)
-│   ├── .env.example        # Plantilla de variables de entorno para producción
-│   └── .env                # Configuración de variables locales (No subir a Git)
-├── database/               # Scripts y esquemas de base de datos
-│   └── schema.sql          # Estructura e inserciones iniciales para SQL Server
-├── index.html              # Vista principal para clientes
-└── admin.html              # Vista del panel administrativo
+```bash
+git clone https://github.com/DonMilo-22/Itzan-Kanak-Hotel.git
+cd "Itzan-Kanak-Hotel/Itzan Kanak Hotel/backend"
+npm ci
 ```
 
----
+Crea un archivo `.env` en esa carpeta. Para SQL Server con usuario y contraseña:
 
-## 💻 Configuración y Ejecución Local
+```env
+PORT=5000
+NODE_ENV=development
+DB_SERVER=localhost
+DB_DATABASE=HotelBookingDB
+DB_USER=tu_usuario
+DB_PASSWORD=tu_contrasena
+DB_PORT=1433
+DB_ENCRYPT=false
+```
 
-Sigue estos pasos para levantar el proyecto en tu entorno de desarrollo local:
+Crea primero la base `HotelBookingDB` y ejecuta [database/schema.sql](Itzan%20Kanak%20Hotel/database/schema.sql). El script es para SQL Server.
 
-### 1. Requisitos Previos
-*   Tener instalado [Node.js](https://nodejs.org/) (versión LTS recomendada).
-*   Tener instalado y configurado **Microsoft SQL Server** (localmente o en Azure) junto con **SQL Server Management Studio (SSMS)**.
+Para PostgreSQL, configura en cambio:
 
-### 2. Preparación de la Base de Datos
-1. Abre tu gestor de base de datos (SSMS) y crea una base de datos llamada `HotelBookingDB`.
-2. Abre el archivo [database/schema.sql](file:///c:/Users/Milo/OneDrive/Escritorio/hotel_booking_project-main/hotel_booking_project/database/schema.sql) y ejecuta el script completo para crear las tablas (`Rooms`, `Users`, `Reservations`) y rellenar las habitaciones de muestra.
+```env
+PORT=5000
+DATABASE_URL=postgresql://usuario:contrasena@servidor:5432/base
+```
 
-### 3. Configuración del Servidor
-1. Dirígete a la carpeta `backend`:
-   ```bash
-   cd backend
-   ```
-2. Instala las dependencias del proyecto:
-   ```bash
-   npm install
-   ```
-3. Crea tu archivo de configuración `.env` duplicando la plantilla:
-   *   Si usas **Autenticación integrada de Windows** con tu SQL Server Express local, tu archivo `backend/.env` debe verse así:
-       ```ini
-       PORT=5000
-       NODE_ENV=development
-       DB_CONNECTION_STRING=Driver={ODBC Driver 18 for SQL Server};Server=.\\SQLEXPRESS;Database=HotelBookingDB;Trusted_Connection=yes;TrustServerCertificate=yes;
-       USE_LOCAL_WINDOWS_AUTH=true
-       ```
-   *   Si usas **Autenticación por Usuario y Contraseña** (SQL Server Authentication), configura tu archivo `.env` de esta manera:
-       ```ini
-       PORT=5000
-       NODE_ENV=development
-       DB_SERVER=localhost
-       DB_DATABASE=HotelBookingDB
-       DB_USER=tu_usuario
-       DB_PASSWORD=tu_contraseña
-       DB_PORT=1433
-       DB_ENCRYPT=false
-       ```
+El backend inicializa las tablas y habitaciones de muestra de PostgreSQL al conectarse. La configuración actual activa SSL con `rejectUnauthorized: false`; la instancia debe admitir esa conexión. No ejecutes el script de SQL Server en PostgreSQL.
 
-### 4. Iniciar la Aplicación
-1. Inicia el servidor del backend desde la carpeta `backend`:
-   ```bash
-   npm start
-   ```
-2. Abre tu navegador web e ingresa a:
-   ```text
-   http://localhost:5000
-   ```
-   *(El backend sirve automáticamente la interfaz web desde la raíz del proyecto).*
+Inicia el servidor desde la carpeta `backend`:
 
----
+```bash
+npm start
+```
 
-## ☁️ Opciones de Despliegue (Producción)
+Abre [http://localhost:5000](http://localhost:5000). El backend también sirve la interfaz. El panel administrativo se encuentra en `/admin.html`.
 
-Este proyecto está estructurado con las mejores prácticas para facilitar su migración a producción en dos modalidades:
+## Estructura
 
-### Opción A: Microsoft Azure (Servicio en la Nube)
-*   **Servidor:** Azure App Service (Configurando Node.js y enlazando este repositorio).
-*   **Base de datos:** Azure SQL Database.
-*   *Nota:* Recuerda establecer las variables de entorno (`DB_SERVER`, `DB_USER`, `DB_PASSWORD`, etc.) en el panel de configuración de tu App Service en Azure.
+El código está en la subcarpeta `Itzan Kanak Hotel/`:
 
-### Opción B: Servidor local / Raspberry Pi (Linux)
-*   **Servidor:** Alojado localmente en una Raspberry Pi usando Node.js y un túnel seguro con **Cloudflare Tunnels** para que sea accesible públicamente por internet de manera gratuita.
-*   **Base de datos:** Se puede migrar el esquema SQL de manera sencilla a **PostgreSQL** o **MariaDB** (los cuales corren de forma nativa y eficiente en el procesador ARM de la Raspberry Pi).
+- `index.html` y `admin.html`: vistas.
+- `assets/`, `css/` y `js/`: recursos de interfaz.
+- `backend/server.js`: rutas HTTP y servidor.
+- `backend/database.js`: conexión y operaciones de base de datos.
+- `database/schema.sql`: esquema inicial de SQL Server.
+
+## Almacenamiento y límites
+
+Las habitaciones, usuarios y reservas se guardan en la base configurada. El pago es una simulación académica. La disponibilidad actual se administra como existencias de habitaciones; no debe asumirse un motor comercial completo de disponibilidad por fechas. No se ha verificado aquí un despliegue público.
+
+## Comprobaciones
+
+Desde `backend/`, `node --check server.js` y `node --check database.js` comprueban sintaxis. Para revisar el flujo completo se necesita una base de pruebas y ejecutar registro, consulta, reserva y cancelación con datos ficticios.
+
+## Autor y licencia
+
+Desarrollado por [DonMilo-22](https://github.com/DonMilo-22). No se declara una licencia explícita del código en el repositorio.
